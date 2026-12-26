@@ -3,6 +3,7 @@ import { createBlog, type Blog } from './blog';
 import { createChat } from './chat';
 import { about, blogPosts, education, experiences, postHash, projects, skillGroups, type BlogPost } from './content';
 import { createHeroGate } from './hero-walk';
+import { glideWheel } from './wheel-glide';
 import { skillLogos } from './skill-logos';
 import { el, experienceEntry, mobileDisclosure, mobileLayout, projectCard, socialLinks } from './ui';
 
@@ -382,6 +383,7 @@ function mount(): void {
   classic.appendChild(blog.page);
   classic.appendChild(buildFooter());
   app.appendChild(classic);
+  glideWheel(classic);
   initInteractions();
   initViews(app, classic, blog);
 }

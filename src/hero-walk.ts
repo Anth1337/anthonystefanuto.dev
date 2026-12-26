@@ -295,19 +295,20 @@ export function createHeroGate(section: HTMLElement, content: HTMLElement): void
   /** Moves everything on by `elapsed` milliseconds. Returns whether there is more to come. */
   function advance(elapsed: number): boolean {
     const still = reducedMotion.matches;
-    const approach = (from: number, to: number, time: number) => {
-      const next = still ? to : from + (to - from) * (1 - Math.exp(-elapsed / time));
+    const glide = (from: number, to: number, time: number) => {
+      const next = from + (to - from) * (1 - Math.exp(-elapsed / time));
       return Math.abs(to - next) < .003 ? to : next;
     };
-    // The walk follows the visitor's own scrolling, so it stays with reduced motion, without the glide.
-    // Windows asks for that whenever its animation effects are off. The glide evens out the steps of a mouse wheel.
+    const approach = (from: number, to: number, time: number) => still ? to : glide(from, to, time);
+    // The walk follows the visitor's own scrolling, so it stays with reduced motion,
+    // which Windows asks for whenever its animation effects are off. The glide evens out any steps in the scrolling.
     const reached = clamp(-section.getBoundingClientRect().top / (height * .44));
-    walked = built ? approach(walked, reached, 70) : reached;
+    walked = built ? glide(walked, reached, 70) : reached;
     built = still ? 1 : Math.min(1, built + elapsed / BUILD_MS);
     eye.strength = still ? 0 : approach(eye.strength, eye.target, 200);
     fill = approach(fill, active.size ? 1 : 0, 110);
     let moving = built < 1 || walked !== reached || eye.strength !== eye.target || fill !== (active.size ? 1 : 0);
-    if (still) return false;
+    if (still) return walked !== reached;
     for (const grave of graves) {
       const scale = scaleAt(grave.z);
       const [x, y] = project(grave.across, grave.sheet.height / 2, grave.z);
