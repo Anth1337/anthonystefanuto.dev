@@ -6,19 +6,8 @@
 #classic > :is(nav, main, footer) { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
 
 /* ── View switch ── */
-.view-switch {
-  display: inline-flex; align-items: center; flex-shrink: 0; min-height: 34px; padding: 0 .85rem;
-  border: 1px solid var(--accent); border-radius: 999px; background: none; color: var(--accent);
-  font: inherit; font-size: .8rem; line-height: 1; white-space: nowrap; cursor: pointer;
-  transition: background .2s, color .2s, border-color .2s;
-}
-.view-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-/* Touch browsers keep :hover after a tap, which would leave the button looking pressed. */
-@media (hover: hover) {
-  .view-switch:hover { background: var(--accent); color: var(--bg); }
-}
-@media (pointer: coarse), (max-width: 768px) { .view-switch { min-height: 44px; } }
-@media (max-width: 1024px) { nav .view-switch { margin-left: auto; } }
+@media (max-width: 1024px) { nav .chat-pill { margin-left: auto; } }
+@media (max-width: 768px) { nav .chat-pill { height: 44px; } }
 
 /* ── Layout ── */
 .chat-view {
@@ -190,7 +179,7 @@
   .chat-set button { min-height: 48px; padding-block: .6rem; }
   .chat-slider-controls { margin-top: 0; }
   .chat-view .project-grid { grid-template-columns: minmax(0, 1fr); }
-  .view-switch { padding-inline: .7rem; }
+  nav .chat-pill { padding-inline: .85rem; }
 }
 @media (max-width: 360px) {
   .chat-bar { gap: .25rem; }

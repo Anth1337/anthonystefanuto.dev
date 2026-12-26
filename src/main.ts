@@ -92,7 +92,7 @@ function buildNav(): HTMLElement {
   ];
   for (const [href, text] of navItems) links.appendChild(el('a', { href }, text));
   container.appendChild(links);
-  container.appendChild(el('a', { href: location.pathname + location.search, className: 'view-switch', id: 'to-chat' }, 'Chat view'));
+  container.appendChild(el('a', { href: location.pathname + location.search, className: 'chat-pill', id: 'to-chat' }, 'Chat view'));
   const hamburger = el('button', { className: 'hamburger', 'aria-label': 'Toggle menu' });
   hamburger.innerHTML = '<span></span><span></span><span></span>';
   container.appendChild(hamburger);
