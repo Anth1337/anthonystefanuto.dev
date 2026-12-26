@@ -1,14 +1,19 @@
 // A mouse wheel moves in clicks of about 100 pixels. Browsers do not always smooth them, and never on Windows with its
 // animation effects off, so the page would jump. Here each click moves the destination, and the page glides there.
-const GLIDE_MS = 110;
+const GLIDE_MS = 95;
+const windows = /Windows/.test(navigator.userAgent);
 
-/** Whether this comes from a wheel that clicks. Trackpads and fine wheels are smooth already. */
-function clicks(event: WheelEvent): boolean {
+/**
+ * Whether this comes from a mouse. Trackpads are smooth already.
+ * Mice differ: many send parts of a click, and display scaling changes the distance. So this looks for a trackpad instead.
+ */
+function fromMouse(event: WheelEvent): boolean {
   // Read before deltaY: Firefox only reports lines to pages that ask.
   if (event.deltaMode !== WheelEvent.DOM_DELTA_PIXEL) return true;
-  // One click is 120 here, whatever the distance. For a trackpad it is always three times the distance.
   const { wheelDeltaY = 0 } = event as WheelEvent & { wheelDeltaY?: number };
-  return wheelDeltaY !== 0 && wheelDeltaY % 120 === 0 && Math.abs(wheelDeltaY + 3 * event.deltaY) > 1;
+  // For a trackpad this is three times the distance. On Windows so is a mouse's at some scalings, but in larger steps.
+  const trackpad = !wheelDeltaY || Math.abs(wheelDeltaY + 3 * event.deltaY) <= 1;
+  return !trackpad || (windows && Math.abs(event.deltaY) >= 30);
 }
 
 function distance({ deltaMode, deltaY }: WheelEvent): number {
@@ -30,6 +35,8 @@ export function glideWheel(root: HTMLElement): void {
   let request = 0;
   let lastFrame = 0;
   let destination = 0;
+  /** Follows the destination, and the page follows it, so a click starts gently as well as ending gently. */
+  let lead = 0;
   let position = 0;
   const end = () => document.documentElement.scrollHeight - innerHeight;
   const stop = () => { cancelAnimationFrame(request); request = 0; };
@@ -41,19 +48,21 @@ export function glideWheel(root: HTMLElement): void {
     destination = Math.min(destination, end());
     // A frame can be stamped slightly before the click that asked for it.
     const elapsed = Math.max(0, Math.min(48, now - lastFrame));
-    position += (destination - position) * (1 - Math.exp(-elapsed / GLIDE_MS));
+    const share = 1 - Math.exp(-elapsed / GLIDE_MS);
+    lead += (destination - lead) * share;
+    position += (lead - position) * share;
     lastFrame = now;
-    if (Math.abs(destination - position) < .5) position = destination;
+    if (Math.abs(destination - position) < .5 && Math.abs(destination - lead) < .5) position = destination;
     window.scrollTo({ top: position, behavior: 'instant' });
     if (position !== destination) request = requestAnimationFrame(frame);
   }
 
   root.addEventListener('wheel', event => {
-    if (event.defaultPrevented || !event.cancelable || event.ctrlKey || event.shiftKey || !clicks(event) || !event.deltaY
+    if (event.defaultPrevented || !event.cancelable || event.ctrlKey || event.shiftKey || !fromMouse(event) || !event.deltaY
       || scrollsInside(event.target as Element, root, event.deltaY > 0)) { stop(); return; }
     event.preventDefault();
     if (!request) {
-      position = destination = scrollY;
+      position = lead = destination = scrollY;
       lastFrame = performance.now();
       request = requestAnimationFrame(frame);
     }

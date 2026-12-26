@@ -3,6 +3,8 @@ import { clamp, colors, drawFinished, drawStone, ease, finishedPage, mix, prepar
 import { el } from './ui';
 
 const BUILD_MS = 2600;
+/** The quickest the whole walk can go, so a flick of the wheel is still a walk. */
+const WALK_MS = 1100;
 /** Depths are measured from where the visitor first stands. At LENS away, one unit is one pixel. */
 const LENS = 1000;
 const EYE_HEIGHT = 190;
@@ -303,7 +305,8 @@ export function createHeroGate(section: HTMLElement, content: HTMLElement): void
     // The walk follows the visitor's own scrolling, so it stays with reduced motion,
     // which Windows asks for whenever its animation effects are off. The glide evens out any steps in the scrolling.
     const reached = clamp(-section.getBoundingClientRect().top / (height * .44));
-    walked = built ? glide(walked, reached, 70) : reached;
+    const step = glide(walked, reached, 70) - walked;
+    walked = built ? walked + clamp(step, -elapsed / WALK_MS, elapsed / WALK_MS) : reached;
     built = still ? 1 : Math.min(1, built + elapsed / BUILD_MS);
     eye.strength = still ? 0 : approach(eye.strength, eye.target, 200);
     fill = approach(fill, active.size ? 1 : 0, 110);
