@@ -1,7 +1,7 @@
 import './style.css';
 import { createBlog, type Blog } from './blog';
 import { createChat } from './chat';
-import { blogPosts, education, experiences, postHash, projects, skillGroups, type BlogPost } from './content';
+import { blogPosts, education, experiences, postHash, projects, SKILLS_SHOWN, skillGroups, type BlogPost } from './content';
 import { createBook } from './book';
 import { createHeroGate } from './hero-walk';
 import { glideWheel } from './wheel-glide';
@@ -254,7 +254,7 @@ function buildExperience(): HTMLElement {
   }
 
   container.appendChild(timeline);
-  container.appendChild(el('hr', { className: 'section-divider', style: 'margin-top: 64px;' }));
+  container.appendChild(el('hr', { className: 'section-divider' }));
   section.appendChild(container);
   return section;
 }
@@ -272,7 +272,7 @@ function buildEducation(): HTMLElement {
   details.appendChild(mobileDisclosure('Relevant courses', el('p', { className: 'education-courses' }, `Relevant Courses: ${education.courses.join(', ')}`)));
   entry.appendChild(details);
   container.appendChild(entry);
-  container.appendChild(el('hr', { className: 'section-divider', style: 'margin-top: 64px;' }));
+  container.appendChild(el('hr', { className: 'section-divider' }));
   section.appendChild(container);
   return section;
 }
@@ -286,17 +286,18 @@ function buildSkills(): HTMLElement {
     const group = el('div', { className: 'skill-group' });
     group.appendChild(el('h3', {}, category));
     const list = el('ul', { className: 'skill-list' });
-    for (const skill of skills) {
+    const shown = skills.slice(0, SKILLS_SHOWN);
+    for (const skill of shown) {
       const item = el('li');
       item.appendChild(el('img', { src: skillLogos[skill], alt: '', width: '34', height: '34', loading: 'lazy', className: 'skill-logo' }));
       item.appendChild(el('span', {}, skill));
       list.appendChild(item);
     }
-    group.appendChild(mobileDisclosure(`${category} (${skills.length})`, list));
+    group.appendChild(mobileDisclosure(category, list));
     grid.appendChild(group);
   }
   container.appendChild(grid);
-  container.appendChild(el('hr', { className: 'section-divider', style: 'margin-top: 64px;' }));
+  container.appendChild(el('hr', { className: 'section-divider' }));
   section.appendChild(container);
   return section;
 }
@@ -310,21 +311,27 @@ function buildProjects(): HTMLElement {
     grid.appendChild(projectCard(proj));
   }
   container.appendChild(grid);
-  const toggle = el('button', { type: 'button', className: 'mobile-project-toggle',
+  const toggle = el('button', { type: 'button', className: 'project-toggle chat-pill',
     'aria-controls': 'project-list', 'aria-expanded': 'false',
   });
   let showAll = false;
   const syncProjects = () => {
     [...grid.children].forEach((card, index) => {
-      (card as HTMLElement).hidden = mobileLayout.matches && !showAll && index >= 4;
+      (card as HTMLElement).hidden = !showAll && index >= (mobileLayout.matches ? 4 : 6);
     });
     toggle.textContent = showAll ? 'Show fewer projects' : `View all ${projects.length} projects`;
     toggle.setAttribute('aria-expanded', String(showAll));
   };
-  toggle.addEventListener('click', () => { showAll = !showAll; syncProjects(); });
+  toggle.addEventListener('click', () => {
+    showAll = !showAll;
+    syncProjects();
+    // The page just got shorter above this button, so keep it in sight.
+    if (!showAll) toggle.scrollIntoView({ block: 'center' });
+  });
   mobileLayout.addEventListener('change', syncProjects);
   container.appendChild(toggle);
   syncProjects();
+  container.appendChild(el('hr', { className: 'section-divider' }));
   section.appendChild(container);
   return section;
 }

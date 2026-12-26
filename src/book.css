@@ -8,16 +8,15 @@
 .book-text .about-quote-intro { margin-bottom: .25rem; font-size: .75rem; letter-spacing: 2px; color: var(--text-faint); }
 .book-text .about-quote-text { font-family: 'Allura', cursive; font-size: 1.6rem; line-height: 1.4; }
 #about { padding-top: 0; }
-#about .section-divider { margin-top: 0; }
 
 @media not all and (min-width: 340px) and (min-height: 561px) {
   #about { padding-top: 48px; }
   .book { padding-inline: 20px; }
   .book-side, .book-cloth, .book-paper:not(.book-text), .book-flyleaf { display: none; }
-  #about .section-divider { margin-top: 48px !important; }
 }
 
 @media (min-width: 340px) and (min-height: 561px) {
+  #about .section-divider { margin-top: 0; }
   /* Links to About lead to the first page, not to the cover. */
   #about { padding-bottom: 0; scroll-margin-top: -59vh; }
   .book-track { height: 240vh; height: 240svh; }

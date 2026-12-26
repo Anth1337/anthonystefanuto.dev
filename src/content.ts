@@ -9,6 +9,8 @@ export interface ContentImage {
   /** Which part to keep when a card crops the image, as a CSS object-position. Default: top. */
   focus?: string;
   view?: 'Web view' | 'Mobile view';
+  /** A mostly white picture, which cards show dimmed so it doesn't glare on the dark page. */
+  bright?: true;
   /** Short visible note, e.g. to say an image is an illustration. */
   caption?: string;
 }
@@ -31,6 +33,7 @@ export interface Experience {
   date: string;
   role: string;
   logo: string;
+  /** With highlights below it, only the first sentence shows on screen. The chat and /minimal/ use all of it. */
   description: string;
   highlights?: string[];
   tags?: string[];
@@ -188,6 +191,7 @@ export const projects: Project[] = [
     "id": "macrova",
     "name": "Macrova: Meal Planning Mobile App",
     "images": [{
+        "bright": true,
       "src": "/projects/macrova-schedule.png", "width": 2938, "height": 1602,
       "view": "Web view",
       "alt": "Macrova schedule planner showing daily meal counts, cooking-time preferences, and workouts between meals."
@@ -230,6 +234,7 @@ export const projects: Project[] = [
     "id": "riskguard",
     "name": "RiskGuard: Trading Behaviour Monitor",
     "images": [{
+        "bright": true,
       "src": "/projects/riskguard.jpeg", "width": 2048, "height": 1152,
       "alt": "RiskGuard dashboard showing capital preserved, trading behaviour alerts, and a table of recent trades."
     }, {
@@ -354,7 +359,8 @@ export const projects: Project[] = [
     "id": "interactive-pet",
     "name": "Interactive Pet Game",
     "images": [
-      { "src": "/projects/pet-life-dig-game.webp", "width": 1600, "height": 1000, "alt": "Pet-Life digging mini-game with a grid of rocks, a few cleared squares, a food reward, and a pixel-art dog." },
+      {
+        "bright": true, "src": "/projects/pet-life-dig-game.webp", "width": 1600, "height": 1000, "alt": "Pet-Life digging mini-game with a grid of rocks, a few cleared squares, a food reward, and a pixel-art dog." },
       { "src": "/projects/pet-life-gameplay.webp", "width": 1600, "height": 1000, "alt": "Pet-Life main game screen with a pixel-art dog, health, sleep, fullness, and happiness bars, an inventory, and action buttons." },
       { "src": "/projects/pet-life-menu.webp", "width": 1520, "height": 950, "alt": "Pet-Life start menu with New Game, Load Game, Tutorial, Parental Controls, Settings, and Exit buttons." }
     ],
@@ -413,7 +419,8 @@ export const projects: Project[] = [
     "id": "cadence",
     "name": "Cadence: Habit & Health Tracker Mobile App",
     "images": [
-      { "src": "/projects/cadence-overview.webp", "width": 1600, "height": 1000, "focus": "50% 50%", "alt": "Three Cadence screens side by side: goals and tasks, a monthly calendar, and mood insights.", "caption": "Sample data" },
+      {
+        "bright": true, "src": "/projects/cadence-overview.webp", "width": 1600, "height": 1000, "focus": "50% 50%", "alt": "Three Cadence screens side by side: goals and tasks, a monthly calendar, and mood insights.", "caption": "Sample data" },
       { "src": "/projects/cadence-home.webp", "width": 780, "height": 1688, "alt": "Cadence home screen with three goals, their progress bars, and upcoming tasks.", "caption": "Sample data" },
       { "src": "/projects/cadence-calendar.webp", "width": 780, "height": 1688, "alt": "Cadence calendar with coloured goal markers and two tasks for the selected day.", "caption": "Sample data" },
       { "src": "/projects/cadence-insights.webp", "width": 780, "height": 1688, "alt": "Cadence insights screen with a task completion trend, a mood pattern summary, and a mood check-in card.", "caption": "Sample data" }
@@ -512,13 +519,15 @@ export const experiences: Experience[] = [
   },
 ];
 
+/** The original view shows this many from each group, so put the ones that matter most first. The chat and /minimal/ list them all. */
+export const SKILLS_SHOWN = 8;
 export const skillGroups: [string, string[]][] = [
-  ['Languages & Web', ['Python', 'Java', 'C', 'C++', 'TypeScript', 'JavaScript', 'Dart', 'SQL', 'R', 'Bash', 'PowerShell', 'HTML', 'CSS']],
-  ['Frameworks & Libraries', ['React', 'React Native', 'Expo', 'Next.js', 'Flutter', 'Node.js', 'Express.js', 'FastAPI', 'Flask', 'Django', 'Tailwind CSS', 'Java Swing', 'WXT', 'Sequelize', 'Pydantic', 'D3.js']],
-  ['Data & Machine Learning', ['Pandas', 'NumPy', 'Scikit-learn', 'XGBoost', 'SHAP', 'TensorFlow', 'PyTorch', 'OpenCV', 'Matplotlib', 'Seaborn', 'Hugging Face', 'LangChain', 'LangGraph', 'Gemini API', 'Power BI', 'Spark']],
+  ['Languages & Web', ['Python', 'TypeScript', 'JavaScript', 'Java', 'C', 'C++', 'SQL', 'Dart', 'R', 'Bash', 'PowerShell', 'HTML', 'CSS']],
+  ['Frameworks & Libraries', ['React', 'React Native', 'Next.js', 'Flutter', 'Node.js', 'Express.js', 'FastAPI', 'Flask', 'Django', 'Expo', 'Tailwind CSS', 'Java Swing', 'WXT', 'Sequelize', 'Pydantic', 'D3.js']],
+  ['Data & Machine Learning', ['Pandas', 'Scikit-learn', 'XGBoost', 'TensorFlow', 'PyTorch', 'Hugging Face', 'LangChain', 'LangGraph', 'NumPy', 'SHAP', 'OpenCV', 'Matplotlib', 'Seaborn', 'Gemini API', 'Power BI', 'Spark']],
   ['Databases', ['PostgreSQL', 'MySQL', 'SQLite', 'Supabase', 'Snowflake']],
   ['Cloud & DevOps', ['AWS / EC2', 'Cloudflare', 'Docker', 'CI/CD', 'GitHub Actions', 'REST APIs', 'Modal']],
-  ['Developer Tools', ['Git', 'GitHub', 'Vite', 'Maven', 'pytest', 'JUnit', 'VS Code', 'Jupyter', 'Jira', 'Figma', 'Claude Code', 'Cursor']],
+  ['Developer Tools', ['Git', 'Claude Code', 'Cursor', 'Vite', 'pytest', 'JUnit', 'Jupyter', 'Figma', 'GitHub', 'Maven', 'VS Code', 'Jira']],
 ];
 
 // Newest first. Drawings for a post are optional and live in blog-scenes.ts.

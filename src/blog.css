@@ -13,7 +13,7 @@
   line-height: 1.08; letter-spacing: -.02em; color: var(--text-heading); text-wrap: balance; overflow-wrap: break-word;
 }
 .mind-title a { display: block; }
-.mind-excerpt { margin-top: .3rem; font-size: 1.0625rem; line-height: 1.65; color: #b4b4b4; text-wrap: pretty; }
+.mind-excerpt { margin-top: .3rem; font-size: var(--body-size); line-height: 1.65; color: var(--text-body); text-wrap: pretty; }
 .mind-read {
   display: inline-block; margin-top: .8rem; padding: .35rem 0; font-size: .9375rem; color: var(--accent);
   background: linear-gradient(var(--accent), var(--accent)) 0 calc(100% - .35rem) / 0 1px no-repeat;

@@ -61,7 +61,7 @@ const fillsCard = ({ width, height }: { width: number; height: number }) => {
 export function framedImage(image: ContentImage, whole = false): HTMLElement {
   const frame = el('div', { className: `shot ${!whole && fillsCard(image) ? 'shot-fill' : 'shot-matte'}` });
   const picture = el('div', { className: 'shot-picture' });
-  const img = el('img', { src: image.src, alt: image.alt, width: String(image.width), height: String(image.height), loading: 'lazy', decoding: 'async' });
+  const img = el('img', { ...(image.bright ? { className: 'is-bright' } : {}), src: image.src, alt: image.alt, width: String(image.width), height: String(image.height), loading: 'lazy', decoding: 'async' });
   img.addEventListener('error', () => picture.replaceChildren(el('span', { className: 'project-preview-note' }, 'Image unavailable')), { once: true });
   if (image.focus) img.style.objectPosition = image.focus;
   picture.appendChild(img);
@@ -264,12 +264,9 @@ export function projectCard(proj: Project, idPrefix = ''): HTMLElement {
     openProject(proj, title);
   });
   body.appendChild(el('p', { className: 'project-desc' }, proj.summary));
-  const tags = el('div', { className: 'tech-tags' });
-  for (const tag of proj.tags.slice(0, 3)) tags.appendChild(el('span', {}, tag));
-  if (proj.tags.length > 3) tags.appendChild(el('span', { 'aria-label': `${proj.tags.length - 3} more technologies; view details for the full list` }, `+${proj.tags.length - 3}`));
-  body.appendChild(tags);
-  const links = projectLinks(proj);
-  if (links.childElementCount) body.appendChild(links);
+  body.appendChild(el('p', { className: 'project-tech' }, proj.tags.slice(0, 3).join(', ')));
+  // Kept even when empty, so the lines above it match up across a row.
+  body.appendChild(projectLinks(proj));
   card.appendChild(body);
   return card;
 }
@@ -283,16 +280,12 @@ export function experienceEntry(experience: Experience): HTMLElement {
   entry.appendChild(header);
   entry.appendChild(el('p', { className: 'exp-role' }, experience.role));
   const details = el('div', { className: 'exp-details' });
-  details.appendChild(el('p', { className: 'exp-desc' }, experience.description));
+  const opening = experience.highlights?.length ? experience.description.match(/^.+?[.!?](?=\s|$)/)?.[0] : undefined;
+  details.appendChild(el('p', { className: 'exp-desc' }, opening ?? experience.description));
   if (experience.highlights?.length) {
     const list = el('ul', { className: 'project-highlights exp-highlights' });
     experience.highlights.forEach(item => list.appendChild(el('li', {}, item)));
     details.appendChild(list);
-  }
-  if (experience.tags?.length) {
-    const tags = el('div', { className: 'tech-tags' });
-    experience.tags.forEach(tag => tags.appendChild(el('span', {}, tag)));
-    details.appendChild(tags);
   }
   entry.appendChild(mobileDisclosure('About this role', details));
   return entry;

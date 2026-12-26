@@ -56,11 +56,23 @@ export function createChat(): ChatView {
   const newChat = el('button', { type: 'button', className: 'chat-pill chat-pill-icon', 'aria-label': 'New chat', title: 'New chat',
     innerHTML: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-5"/><path d="M18.4 3.6a1.7 1.7 0 0 1 2.4 2.4L13 13.8l-3.2.8.8-3.2z"/></svg>',
   });
+  const views = el('details', { className: 'chat-views' },
+    el('summary', { className: 'chat-pill' }, 'Views'),
+    el('div', {}, el('a', { href: '#classic' }, 'Original view'), el('a', { href: '/minimal/' }, 'Ultra minimal view'))) as HTMLDetailsElement;
+  document.addEventListener('click', event => {
+    if (!views.querySelector('summary')!.contains(event.target as Node)) views.open = false;
+  });
+  views.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !views.open) return;
+    views.open = false;
+    views.querySelector('summary')!.focus();
+  });
   const bar = el('header', { className: 'chat-bar' },
     el('span', { className: 'chat-name' }, 'Anthony Stefanuto'),
     newChat,
     el('a', { href: '#classic', className: 'chat-pill' }, 'Original view'),
     el('a', { href: '/minimal/', className: 'chat-pill chat-pill-minimal' }, 'Ultra minimal view'),
+    views,
   );
 
   const heading = el('h1', { className: 'chat-heading', tabindex: '-1' }, nextTitle());

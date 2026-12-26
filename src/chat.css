@@ -9,7 +9,7 @@
 .nav-views { display: flex; gap: .5rem; }
 @media (min-width: 1025px) { .nav-minimal { display: none; } }
 @media (max-width: 1024px) { .nav-views { margin-left: auto; } .nav-views .chat-pill-minimal { display: none; } }
-@media (max-width: 640px) { .chat-bar .chat-pill-minimal { display: none; } }
+@media (max-width: 640px) { .chat-bar > .chat-pill-minimal { display: none; } }
 @media (max-width: 768px) { nav .chat-pill { height: 44px; } }
 
 /* ── Layout ── */
@@ -21,13 +21,26 @@
 }
 .chat-bar {
   flex-shrink: 0; display: flex; align-items: center; gap: .5rem;
-  min-height: 60px; padding: env(safe-area-inset-top) 1.25rem 0;
+  /* The same edges as the original view's bar, so nothing jumps between the two. */
+  width: 100%; max-width: 1200px; min-height: 60px; margin: 0 auto; padding: env(safe-area-inset-top) clamp(2rem, 5vw, 4rem) 0;
 }
-.chat-name { margin-right: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 1.05rem; font-weight: 500; color: var(--text-heading); white-space: nowrap; }
+.chat-name { margin-right: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 1rem; font-weight: 500; color: var(--text-heading); white-space: nowrap; }
 .chat-pill {
   display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; height: 36px; padding: 0 1rem;
   border: 0; border-radius: 999px; background: #262626; color: var(--text-heading);
   font: inherit; font-size: .875rem; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; transition: background .15s;
+}
+/* On a phone there is no room for both views once the note under the box has gone, so they share a button. */
+.chat-views { display: none; position: relative; flex-shrink: 0; }
+.chat-views summary { list-style: none; }
+.chat-views summary::-webkit-details-marker { display: none; }
+.chat-views div { position: absolute; z-index: 6; top: calc(100% + 8px); right: 0; padding: 6px; border: 1px solid var(--border); border-radius: 20px; background: #1c1c1c; box-shadow: 0 12px 32px #000a; }
+.chat-views div a { display: flex; align-items: center; min-height: 44px; padding: 0 1rem; border-radius: 14px; color: var(--text); font-size: .9375rem; white-space: nowrap; }
+.chat-views div a:is(:hover, :focus-visible) { background: #2e2e2e; color: var(--text-heading); }
+.chat-views div a:focus-visible { outline: 2px solid var(--text-heading); outline-offset: -2px; }
+@media (max-width: 640px) {
+  .chat-view:not(.is-empty) .chat-views { display: block; }
+  .chat-view:not(.is-empty) .chat-bar > a.chat-pill { display: none; }
 }
 .chat-pill-icon { width: 36px; padding: 0; background: none; color: #c4c4c4; }
 .chat-pill:focus-visible { outline: 2px solid var(--text-heading); outline-offset: 2px; }
@@ -88,6 +101,9 @@
 .chat-note { flex-shrink: 0; padding: .7rem var(--chat-pad) max(.8rem, env(safe-area-inset-bottom)); text-align: center; text-wrap: balance; font-size: .78rem; line-height: 1.6; color: var(--text-dim); }
 .chat-note a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .chat-note a:hover { color: var(--accent); }
+/* Said once, on the opening page. */
+.chat-view:not(.is-empty) .chat-note { display: none; }
+.chat-view:not(.is-empty) .chat-composer { margin-bottom: max(1rem, env(safe-area-inset-bottom)); }
 .chat-note a:focus-visible { outline: 2px solid var(--text-heading); outline-offset: 3px; }
 
 /* ── Suggested questions: two sets side by side, one showing ── */
@@ -143,8 +159,7 @@
 .chat-view .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .chat-view .project-grid.is-single { grid-template-columns: minmax(0, 460px); }
 .chat-view .project-card h3 { font-size: 1.0625rem; margin-bottom: .5rem; }
-.chat-view .project-card .project-desc { font-size: .9375rem; line-height: 1.55; margin-bottom: 1rem; }
-.chat-view .project-card .tech-tags { margin-bottom: .75rem; }
+.chat-view .project-card .project-desc { line-height: 1.55; margin-bottom: 1rem; }
 .chat-more { display: block; margin: 1.2rem auto 0; }
 .chat-view .experience-timeline { width: 100%; margin: 0; padding-left: 2rem; }
 .chat-view .timeline-entry { padding-bottom: 2.5rem; }
@@ -170,6 +185,7 @@
 .chat-post a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
 
 @media (max-width: 768px) {
+  .chat-bar { padding-inline: 20px; }
   .chat-view .experience-timeline { padding-left: 18px; }
   .chat-view .timeline-entry { padding-bottom: 20px; }
   .chat-view .timeline-entry::before { left: -18px; }
@@ -186,7 +202,7 @@
 }
 @media (max-width: 360px) {
   .chat-bar { gap: .25rem; }
-  .chat-name { font-size: .95rem; }
+  .chat-name, nav .logo { font-size: .875rem; }
 }
 /* A short phone: tighten up so the slider's control and the drawing both still fit. */
 @media (max-width: 540px) and (min-height: 481px) and (max-height: 740px) {
@@ -201,6 +217,5 @@
 @media (max-height: 480px) {
   .chat-bar { min-height: 48px; }
   .chat-heading { padding-block: .5rem 1rem; }
-  .chat-view:not(.is-empty) .chat-note { display: none; }
   .chat-view:not(.is-empty) .chat-composer { margin-bottom: max(.5rem, env(safe-area-inset-bottom)); }
 }
