@@ -94,9 +94,15 @@ nav .container { gap: 1rem; }
 .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(4px, -4px); }
 
 /* ── Hero ── */
-#hero {
-  position: relative; overflow: hidden; border-bottom: 1px solid var(--border-light);
+#hero { border-bottom: 1px solid var(--border-light); }
+.hero-stage {
+  position: relative; overflow: hidden;
   min-height: 100vh; padding-top: clamp(110px, 27vh, 320px);
+}
+/* With room for it, the gate is held in place while scrolling walks through it. */
+@media (min-width: 769px) and (min-height: 561px) {
+  #hero { height: 180vh; }
+  .hero-stage { position: sticky; top: 0; height: 100vh; }
 }
 /* The gate and the graveyard behind it, under the name. See hero-walk.ts. */
 #hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -818,7 +824,7 @@ footer p {
 .mobile-disclosure-toggle, .mobile-project-toggle { display: none; }
 @media (max-width: 768px) {
   .container { padding-inline: 20px; }
-  #hero { min-height: 0; height: 540px; padding: 104px 0 0; }
+  .hero-stage { min-height: 0; height: 540px; padding: 104px 0 0; }
   .hero-name { margin-bottom: 24px; }
   .hero-socials { gap: 20px; }
   .hero-socials a, .footer-socials a { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
@@ -885,7 +891,7 @@ footer p {
 }
 /* Wide but short: the name and links move up so the page has room. The same query is in hero-walk.ts. */
 @media (max-height: 560px) and (orientation: landscape) {
-  #hero { height: auto; min-height: max(100svh, 340px); padding: 76px 0 0; }
+  .hero-stage { height: auto; min-height: max(100svh, 340px); padding: 76px 0 0; }
   .hero-name { margin-bottom: .5rem; }
 }
 @media (min-width: 540px) and (max-width: 768px) {

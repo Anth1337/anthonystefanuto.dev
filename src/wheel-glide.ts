@@ -1,5 +1,7 @@
 // A mouse wheel moves in clicks of about 100 pixels. Browsers do not always smooth them, and never on Windows with its
 // animation effects off, so the page would jump. Here each click moves the destination, and the page glides there.
+import { WALK_MS } from './hero-walk';
+
 const GLIDE_MS = 95;
 const windows = /Windows/.test(navigator.userAgent);
 
@@ -30,8 +32,11 @@ function scrollsInside(target: Element, root: HTMLElement, down: boolean): boole
   return false;
 }
 
-/** Smooths the mouse wheel over `root`, which scrolls with the window. */
-export function glideWheel(root: HTMLElement): void {
+/**
+ * Smooths the mouse wheel over `root`, which scrolls with the window.
+ * `held` is how far the gate at the top is held in place. Through there the page goes at walking pace, and a flick ends at the far side.
+ */
+export function glideWheel(root: HTMLElement, held: () => number): void {
   let request = 0;
   let lastFrame = 0;
   let destination = 0;
@@ -50,7 +55,9 @@ export function glideWheel(root: HTMLElement): void {
     const elapsed = Math.max(0, Math.min(48, now - lastFrame));
     const share = 1 - Math.exp(-elapsed / GLIDE_MS);
     lead += (destination - lead) * share;
-    position += (lead - position) * share;
+    const room = held();
+    const most = position < room ? Math.max(room / WALK_MS, .4) * elapsed : Infinity;
+    position += Math.max(-most, Math.min(most, (lead - position) * share));
     lastFrame = now;
     if (Math.abs(destination - position) < .5 && Math.abs(destination - lead) < .5) position = destination;
     window.scrollTo({ top: position, behavior: 'instant' });
@@ -66,7 +73,12 @@ export function glideWheel(root: HTMLElement): void {
       lastFrame = performance.now();
       request = requestAnimationFrame(frame);
     }
-    destination = Math.max(0, Math.min(end(), destination + distance(event)));
+    const move = distance(event);
+    // Turning round takes effect at once.
+    if (move * (destination - position) < 0) destination = lead = position;
+    const room = held();
+    const furthest = move > 0 && position < room - 1 ? Math.min(end(), Math.max(room, position)) : end();
+    destination = Math.max(0, Math.min(furthest, destination + move));
   }, { passive: false });
   for (const type of ['keydown', 'pointerdown', 'hashchange', 'popstate']) window.addEventListener(type, stop, { passive: true });
 }

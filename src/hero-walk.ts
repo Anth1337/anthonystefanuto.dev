@@ -4,7 +4,7 @@ import { el } from './ui';
 
 const BUILD_MS = 2600;
 /** The quickest the whole walk can go, so a flick of the wheel is still a walk. */
-const WALK_MS = 1100;
+export const WALK_MS = 1000;
 /** Depths are measured from where the visitor first stands. At LENS away, one unit is one pixel. */
 const LENS = 1000;
 const EYE_HEIGHT = 190;
@@ -31,7 +31,12 @@ interface Grave extends Omit<Stone, 'x' | 'y' | 'scale'> {
   veiled?: boolean;
 }
 
-export function createHeroGate(section: HTMLElement, content: HTMLElement): void {
+/** How far the page scrolls while the gate is held in place. Nothing on phones, where it scrolls away as you walk. See .hero-stage. */
+export const heldScroll = (track: HTMLElement) => () => track.offsetHeight - track.firstElementChild!.clientHeight - 1;
+
+/** `section` is what is drawn on, and `track` the taller part of the page that it is held in. */
+export function createHeroGate(section: HTMLElement, content: HTMLElement, track: HTMLElement): void {
+  const held = heldScroll(track);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const canvas = el('canvas', { 'aria-hidden': 'true' }) as HTMLCanvasElement;
   const link = el('a', { href: '#projects', className: 'hero-page' }, el('span', {}, 'Projects'));
@@ -304,7 +309,8 @@ export function createHeroGate(section: HTMLElement, content: HTMLElement): void
     const approach = (from: number, to: number, time: number) => still ? to : glide(from, to, time);
     // The walk follows the visitor's own scrolling, so it stays with reduced motion,
     // which Windows asks for whenever its animation effects are off. The glide evens out any steps in the scrolling.
-    const reached = clamp(-section.getBoundingClientRect().top / (height * .44));
+    const room = held();
+    const reached = clamp(-track.getBoundingClientRect().top / (room > 40 ? room * .94 : height * .44));
     const step = glide(walked, reached, 70) - walked;
     walked = built ? walked + clamp(step, -elapsed / WALK_MS, elapsed / WALK_MS) : reached;
     built = still ? 1 : Math.min(1, built + elapsed / BUILD_MS);
