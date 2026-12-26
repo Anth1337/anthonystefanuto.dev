@@ -20,6 +20,8 @@ export interface Blog {
   animateClose(post: BlogPost): (() => void) | null;
 }
 
+// Windows asks for this whenever its animation effects are off. The drawings still move then, since they stay in place and
+// answer the pointer or the scrolling. What is left out is what sweeps across the whole screen.
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const ARROW = '<svg viewBox="0 0 18 10" aria-hidden="true"><path d="M18 5H1M5 1 1 5l4 4"/></svg>';
 const CHEVRON = '<svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5"/></svg>';
@@ -63,7 +65,6 @@ export function createBlog(posts: BlogPost[]): Blog {
   const redrawSoon = () => requestAnimationFrame(() => { if (visible()) reader?.read(true); });
   window.addEventListener('scroll', readSoon, { passive: true });
   window.addEventListener('resize', redrawSoon);
-  reducedMotion.addEventListener('change', redrawSoon);
   // The text moves, and the labels in the drawings change, once the fonts arrive.
   document.fonts.ready.then(redrawSoon);
 
@@ -196,7 +197,7 @@ function createReader(post: BlogPost, backLabel: string): Reader {
     pen.save();
     pen.scale(scale, scale);
     pen.font = `400 ${Math.max(12, 12 / scale)}px Inter, sans-serif`;
-    scene.draw(pen, part, progress, reducedMotion.matches);
+    scene.draw(pen, part, progress);
     pen.restore();
     const caption = target.querySelector('figcaption')!;
     const words = scene.caption(part, progress);
@@ -267,14 +268,14 @@ function createReader(post: BlogPost, backLabel: string): Reader {
     last = { width, scrollY, part: current, progress };
 
     if (railScene?.offsetParent) {
-      target = current + Math.min(.9999, reducedMotion.matches ? scene!.poses[current] : progress);
-      if (jumped || reducedMotion.matches) { shown = target; drawPart(railScene, shown); }
+      target = current + Math.min(.9999, progress);
+      if (jumped) { shown = target; drawPart(railScene, shown); }
       else if (!request && shown !== target) request = requestAnimationFrame(follow);
     } else if (scene) parts.forEach((part, i) => {
       const drawing = part.querySelector<HTMLElement>('.post-scene')!;
       const { top, bottom } = drawing.getBoundingClientRect();
       if (bottom < -80 || top > innerHeight + 80) return;
-      drawPart(drawing, i + .9999 * (reducedMotion.matches ? scene.poses[i] : clamp((innerHeight * .92 - top) / (innerHeight * .74))));
+      drawPart(drawing, i + .9999 * clamp((innerHeight * .92 - top) / (innerHeight * .74)));
     });
 
     for (const { button, part } of entries) {

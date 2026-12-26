@@ -3,12 +3,10 @@ import { clamp, colors, drawFinished, drawStone, ease, finishedPage, mix, rule, 
 
 /** One drawing told in parts: the intro, then each section. It is drawn on a sheet 400 wide and 300 high. */
 export interface Scene {
-  /** `progress` runs from 0 to 1 through the part. `still` draws a pose that makes sense without the movement around it. */
-  draw(pen: Pen, part: number, progress: number, still: boolean): void;
+  /** `progress` runs from 0 to 1 through the part. */
+  draw(pen: Pen, part: number, progress: number): void;
   /** Words from the post that name what the drawing shows. */
   caption(part: number, progress: number): string;
-  /** The progress to show for each part when motion is reduced. */
-  poses: number[];
 }
 
 const { coral: CORAL, grey } = colors;
@@ -94,14 +92,14 @@ function sideProjects(): Scene {
   }
 
   /** The works: an outer frame and rooms nobody asked for, crossed out until one page is left. */
-  function drawSystem(pen: Pen, progress: number, still: boolean): void {
+  function drawSystem(pen: Pen, progress: number): void {
     const drawn = ease(progress, .02, .34);
     pen.lineWidth = 1.1;
     pen.strokeStyle = grey(150);
     standing(pen, 0, () => { pen.globalAlpha = 1 - ease(progress, .74, .9); rule(pen, system, drawn); });
     for (const room of rooms) {
-      const strike = still ? 1 : ease(progress, room.cut, room.cut + .07);
-      const visible = still ? .65 : 1 - ease(progress, room.cut + .07, room.cut + .16);
+      const strike = ease(progress, room.cut, room.cut + .07);
+      const visible = 1 - ease(progress, room.cut + .07, room.cut + .16);
       if (!visible) continue;
       standing(pen, 0, () => {
         pen.translate(0, -6);
@@ -199,21 +197,21 @@ function sideProjects(): Scene {
   }
 
   /** It takes its place among the others. And then the next one. */
-  function drawPractice(pen: Pen, progress: number, still: boolean): void {
+  function drawPractice(pen: Pen, progress: number): void {
     const back = ease(progress, 0, .45);
     drawFinished(pen, { sheet: finishedPage, x: mix(121, 96, back), y: GROUND, scale: mix(PAGE_WIDTH / finishedPage.width * 1.3, .66, back) }, 1);
     drawStone(pen, nextProject, {
-      progress: ease(progress, .55, 1) * .5, plan: ease(progress, .45, .7), shade: 224, working: !still && progress > .56 && progress < .97,
+      progress: ease(progress, .55, 1) * .5, plan: ease(progress, .45, .7), shade: 224, working: progress > .56 && progress < .97,
     });
   }
 
   return {
-    draw(pen, part, progress, still) {
+    draw(pen, part, progress) {
       pen.textAlign = 'center';
       pen.textBaseline = 'middle';
       drawYard(pen, part, progress);
       if (part > 0) drawGround(pen, part === 1 ? ease(progress, 0, .35) : 1);
-      if (part === 5) { drawPractice(pen, progress, still); return; }
+      if (part === 5) { drawPractice(pen, progress); return; }
       // Fewer parts, closer look: the view moves in as the rest is cut away.
       const zoom = part === 2 ? mix(1, 1.3, ease(progress, .78, 1)) : part > 2 ? 1.3 : 1;
       pen.save();
@@ -221,7 +219,7 @@ function sideProjects(): Scene {
       pen.scale(zoom, zoom);
       pen.translate(-212, -GROUND);
       if (part === 1) { drawProblem(pen, 14, ease(progress, .2, .55)); drawDetours(pen, progress); }
-      if (part === 2) { drawProblem(pen, mix(14, PAGE_HEIGHT / 2, ease(progress, 0, .2))); drawSystem(pen, progress, still); }
+      if (part === 2) { drawProblem(pen, mix(14, PAGE_HEIGHT / 2, ease(progress, 0, .2))); drawSystem(pen, progress); }
       if (part === 3) { drawProblem(pen, PAGE_HEIGHT / 2); drawWindow(pen, progress); }
       if (part === 4) drawShipped(pen, progress);
       pen.restore();
@@ -234,7 +232,6 @@ function sideProjects(): Scene {
       progress < .5 ? "a thing I'm working on" : 'a thing that exists',
       'the practice',
     ][part],
-    poses: [1, 1, .6, 1, 1, 1],
   };
 }
 

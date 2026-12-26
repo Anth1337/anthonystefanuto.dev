@@ -68,7 +68,6 @@ function placePages(count: number, width: number, at: (share: number, depth: num
 }
 
 export function createField(hrefs: string[]): Field {
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const canvas = el('canvas') as HTMLCanvasElement;
   const root = el('div', { className: 'mind-field', 'aria-hidden': 'true' }, canvas);
   // The pages can be clicked, but the titles are the links for keyboards and screen readers.
@@ -146,11 +145,10 @@ export function createField(hrefs: string[]): Field {
 
   /** Moves everything on by `elapsed` milliseconds. Returns whether there is more to come. */
   function advance(elapsed: number): boolean {
-    const still = reducedMotion.matches;
-    const approach = (from: number, to: number, time: number) => still ? to : from + (to - from) * (1 - Math.exp(-elapsed / time));
-    built = still ? 1 : Math.min(buildTarget, built + elapsed / BUILD_MS);
-    eye.strength = still ? 0 : approach(eye.strength, eye.target, 260);
-    let moving = !still && (built < buildTarget || Math.abs(eye.target - eye.strength) > .004);
+    const approach = (from: number, to: number, time: number) => from + (to - from) * (1 - Math.exp(-elapsed / time));
+    built = Math.min(buildTarget, built + elapsed / BUILD_MS);
+    eye.strength = approach(eye.strength, eye.target, 260);
+    let moving = built < buildTarget || Math.abs(eye.target - eye.strength) > .004;
     for (const page of finished) {
       const fill = page.active.size ? 1 : 0;
       page.fill = approach(page.fill, fill, 110);
@@ -220,7 +218,7 @@ export function createField(hrefs: string[]): Field {
     const { top, height: tall } = root.getBoundingClientRect();
     const shown = window.innerHeight - top;
     buildTarget = Math.max(buildTarget, clamp(shown / Math.min(tall * .8, window.innerHeight * .5)));
-    if (scrolled && !reducedMotion.matches && !root.matches(':hover')) {
+    if (scrolled && !root.matches(':hover')) {
       lookAt(width * mix(-.15, 1.15, clamp(shown / (window.innerHeight + tall))), height * .62);
       lookAwayIn(700);
     }
@@ -250,7 +248,6 @@ export function createField(hrefs: string[]): Field {
   new ResizeObserver(refresh).observe(root);
   // The pixel density can change without the size, when the window moves to another screen.
   window.addEventListener('resize', wake);
-  reducedMotion.addEventListener('change', () => { if (width) refresh(); });
 
   return {
     root, follow, refresh,

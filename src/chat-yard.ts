@@ -71,6 +71,8 @@ const MAX_ANSWERED = 2;
 
 /** `content` is what has to stay readable: the drawing keeps below it. */
 export function createYard(content: HTMLElement): Yard {
+  // Windows asks for this whenever its animation effects are off. The drawing still moves then: it is small, stays in place,
+  // and mostly answers the visitor. What is left out is a page flying across the screen, and one leaning over unasked.
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const canvas = el('canvas') as HTMLCanvasElement;
   const root = el('div', { className: 'chat-yard', 'aria-hidden': 'true' }, canvas);
@@ -265,8 +267,7 @@ export function createYard(content: HTMLElement): Yard {
 
   function frame(now: number): void {
     request = 0;
-    const still = reducedMotion.matches;
-    const elapsed = still ? 1e6 : lastFrame ? Math.min(48, now - lastFrame) : 16;
+    const elapsed = lastFrame ? Math.min(48, now - lastFrame) : 16;
     const approach = (from: number, to: number, time: number, near: number) => Math.abs(to - from) < near ? to : from + (to - from) * (1 - Math.exp(-elapsed / time));
     const wanted = reached(page, text.trim().length);
     built = Math.min(1, built + elapsed / BUILD_MS);
@@ -324,13 +325,11 @@ export function createYard(content: HTMLElement): Yard {
   function measure(): void {
     if (finishing || !root.clientWidth || !content.offsetParent) return;
     layout();
-    if (reducedMotion.matches) built = 1;
     draw();
     wake();
   }
   new ResizeObserver(measure).observe(root);
   document.fonts.ready.then(measure);
-  reducedMotion.addEventListener('change', measure);
 
   return {
     root,
