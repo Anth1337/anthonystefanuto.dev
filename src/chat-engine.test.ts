@@ -407,7 +407,7 @@ test('a chain of short questions stays on its subject', () => {
 
 test('short follow-ups are answered from the role in focus', () => {
   const cases: [string, string, RegExp][] = [
-    ['pda', 'what db', /PostgreSQL/], ['pda', 'how many records', /20,000 records/], ['ibm', 'what will he do there', /agentic AI/], ['ibm', 'is it an internship', /not as an internship/], ['western dev society', 'what was the app', /campus robotics/],
+    ['pda', 'what db', /PostgreSQL/], ['pda', 'how many records', /20,000 records/], ['ibm', 'what will he do there', /agentic AI/], ['ibm', 'is it an internship', /Agentic AI Engineer Intern\.$/], ['pda', 'is it an internship', /not as an internship/], ['western dev society', 'what was the app', /campus robotics/],
     ['kilograph', 'how many clients', /three paying B2B clients/], /* unseen */ ['kpmg', 'which languages did it translate', /English and French/], ['pda', 'how were failures caught', /failed syncs/], ['pda', 'repo', /doesn't link to code/], ['pda', 'did he use docker', /doesn't list Docker/], ['ibm', 'when does he start', /Jan 2027/],
   ];
   for (const [first, query, expected] of cases) assert.match(all(after(first, query)), expected, `${first} > ${query}: ${all(after(first, query))}`);

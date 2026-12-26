@@ -288,7 +288,7 @@ function buildSkills(): HTMLElement {
     const list = el('ul', { className: 'skill-list' });
     for (const skill of skills) {
       const item = el('li');
-      item.appendChild(el('img', { src: skillLogos[skill], alt: '', width: '24', height: '24', loading: 'lazy', className: 'skill-logo' }));
+      item.appendChild(el('img', { src: skillLogos[skill], alt: '', width: '34', height: '34', loading: 'lazy', className: 'skill-logo' }));
       item.appendChild(el('span', {}, skill));
       list.appendChild(item);
     }

@@ -446,7 +446,7 @@ export const experiences: Experience[] = [
     id: 'ibm',
     company: 'IBM',
     date: 'Jan 2027 to Present',
-    role: 'Agentic AI Engineer',
+    role: 'Agentic AI Engineer Intern',
     logo: '/logos/ibm_logo.svg',
     description: 'I work on agentic AI: software agents that can plan a task, call the right tools, and carry the work through.',
     tags: ["Agentic AI"],
@@ -455,7 +455,7 @@ export const experiences: Experience[] = [
     id: 'kpmg-analyst',
     company: 'KPMG',
     date: 'May 2026 to Dec 2026',
-    role: 'Software & AI Analyst',
+    role: 'Software & AI Analyst Intern',
     logo: '/logos/kpmg_canada_logo.jpeg',
     description: "I built internal tools that helped KPMG teams manage information and get through day-to-day work more efficiently. My work spanned web development, workflow automation, and AI agents in Copilot Studio, using MCP connections to bring internal tools and data into AI workflows.",
     highlights: [
@@ -477,7 +477,6 @@ export const experiences: Experience[] = [
       "Run technical consultations and own product, sales, and client deployments on a three-person founding team.",
       "Grew to three paying B2B clients in four months.",
     ],
-    tags: ["GEO", "Structured data", "Client deployments"],
   },
   {
     id: 'pda-evaluations',

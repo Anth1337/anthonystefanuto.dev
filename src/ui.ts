@@ -276,7 +276,7 @@ export function projectCard(proj: Project, idPrefix = ''): HTMLElement {
 
 export function experienceEntry(experience: Experience): HTMLElement {
   const entry = el('article', { className: 'timeline-entry' });
-  entry.appendChild(el('img', { className: 'timeline-logo', src: experience.logo, alt: `${experience.company} logo`, width: '60', height: '60' }));
+  entry.appendChild(el('img', { className: 'timeline-logo', src: experience.logo, alt: `${experience.company} logo`, width: '72', height: '72' }));
   const header = el('div', { className: 'exp-header' });
   header.appendChild(el('h3', { className: 'exp-company' }, experience.company));
   header.appendChild(el('span', { className: 'exp-date' }, experience.date));
