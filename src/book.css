@@ -1,0 +1,97 @@
+/* The About section as a book. See book.ts. Without the room for it, this is plain text on the page. */
+/* Lettered by hand, like the drawing around it. */
+.book { font-family: 'Architects Daughter', 'Inter', cursive; }
+.book-text { max-width: 600px; margin: 0 auto; }
+.book-text p { font-size: 1rem; line-height: 1.7; color: #fff; }
+.book-text p + p { margin-top: 1rem; }
+.book-text .about-quote { margin-top: 2.5rem; color: var(--text-dim); text-align: center; }
+.book-text .about-quote-intro { margin-bottom: .25rem; font-size: .75rem; letter-spacing: 2px; color: var(--text-faint); }
+.book-text .about-quote-text { font-family: 'Allura', cursive; font-size: 1.6rem; line-height: 1.4; }
+#about { padding-top: 0; }
+#about .section-divider { margin-top: 0; }
+
+@media not all and (min-width: 340px) and (min-height: 561px) {
+  #about { padding-top: 48px; }
+  .book { padding-inline: 20px; }
+  .book-side, .book-cloth, .book-paper:not(.book-text), .book-flyleaf { display: none; }
+  #about .section-divider { margin-top: 48px !important; }
+}
+
+@media (min-width: 340px) and (min-height: 561px) {
+  /* Links to About lead to the first page, not to the cover. */
+  #about { padding-bottom: 0; scroll-margin-top: -59vh; }
+  .book-track { height: 240vh; height: 240svh; }
+  .book-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; place-items: center; padding-top: 60px; perspective: 2200px; }
+  .book {
+    --page: min(100vw - 40px, 420px);
+    --tall: min(100svh - 60px - 44px, 640px);
+    --thick: calc(34px - 28px * var(--open, 0));
+    position: relative; width: var(--page); height: var(--tall); transform-style: preserve-3d; will-change: transform;
+  }
+
+  .book-leaf { position: absolute; inset: 0; transform-origin: 0 50%; transform-style: preserve-3d; will-change: transform; }
+  .book-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .book-back { transform: rotateY(180deg); }
+  .book-flyleaf { display: none; }
+
+  /* Drawn like the graves: thin lines on the page's own black, each running a little past the corner. */
+  .book-cloth, .book-paper, .book-board { --line: #8a8a8a; --past: 6px; background: var(--bg); color: var(--line); }
+  .book-cloth, .book-board { --line: #cfcfcf; --past: 8px; }
+  :is(.book-cloth, .book-paper, .book-board)::before, :is(.book-cloth, .book-paper, .book-board)::after { content: ''; position: absolute; border: 0 solid var(--line); pointer-events: none; }
+  :is(.book-cloth, .book-paper, .book-board)::before { inset: 0 calc(-1 * var(--past)); border-width: 1px 0; }
+  :is(.book-cloth, .book-paper, .book-board)::after { inset: calc(-1 * var(--past)) 0; border-width: 0 var(--weight, 1px); }
+  .book-paper svg { position: absolute; inset: 0; width: 100%; height: 100%; stroke-width: min(var(--weight, 1px), 2px); }
+
+  /* The boards are a little larger than the pages. */
+  .book-cloth {
+    inset: -7px -7px -7px 0; display: flex; flex-direction: column; justify-content: space-between; padding: 13% 12% 11% 17%; color: var(--text-heading);
+    background: linear-gradient(90deg, transparent 6%, #6a6a6a 6% calc(6% + var(--weight, 1px)), transparent calc(6% + var(--weight, 1px))), var(--bg);
+  }
+  .book-title { font-size: clamp(2.75rem, 5.5vw, 4.25rem); line-height: 1; }
+  .book-mark { width: 38%; margin: auto; color: #b4b4b4; }
+  .book-mark svg { display: block; width: 100%; overflow: visible; }
+  .book-author { font-size: 1rem; line-height: 1.4; color: var(--text-dim); }
+
+  /* The rest of the book, behind the page: its far board and the edges of its pages. */
+  .book-block { position: absolute; inset: 0; display: flex; flex-direction: column; }
+  .book-side { position: absolute; }
+  .book-board { inset: -7px -7px -7px 0; transform: translateZ(calc(-1 * var(--thick))); }
+  .book-edge, .book-spine { top: 0; bottom: 0; width: var(--thick); background: repeating-linear-gradient(90deg, #5c5c5c 0 1px, var(--bg) 1px 6px); }
+  .book-edge { right: 0; transform-origin: 100% 50%; transform: rotateY(-90deg); }
+  .book-spine { left: 0; top: -7px; bottom: -7px; background: var(--bg); border: 1px solid #cfcfcf; transform-origin: 0 50%; transform: rotateY(90deg); }
+  .book-foot, .book-head { left: 0; right: 0; height: var(--thick); background: repeating-linear-gradient(0deg, #5c5c5c 0 1px, var(--bg) 1px 6px); }
+  .book-foot { bottom: 0; transform-origin: 50% 100%; transform: rotateX(90deg); }
+  .book-head { top: 0; transform-origin: 50% 0; transform: rotateX(-90deg); }
+
+  .book-text { max-width: none; margin: 0; padding: clamp(24px, 5.2svh, 48px) clamp(22px, 8%, 44px); color: #fff; font-size: clamp(.875rem, 1.95svh, 1.0625rem); }
+  .book-text .section-label { margin-bottom: clamp(1.25rem, 5svh, 3rem); }
+  .book-text p, .book-text .about-points li { font-size: 1em; line-height: 1.6; color: inherit; }
+  .book-text .about-points { margin: 0; }
+  .book-text .about-points li + li { margin-top: .75em; }
+  .book-text .about-points li::marker { color: var(--text-dim); }
+  .book-text p + p { margin-top: .9em; }
+  /* The last words, at the foot of the last page. */
+  .book-text .about-quote { margin-top: auto; padding-top: .9rem; }
+  .book-text .about-quote-intro { margin-bottom: .25rem; font-size: .75rem; }
+  .book-text .about-quote-text { font-size: min(1.6em, 1.65rem); text-wrap: balance; }
+}
+
+/* A short phone: closer lines, so the quote keeps its distance. */
+@media (min-width: 340px) and (max-width: 899px) and (min-height: 561px) and (max-height: 660px) {
+  .book-text { padding-block: 20px; }
+  .book-text p { line-height: 1.42; }
+  .book-text .about-quote-intro { letter-spacing: 1px; }
+}
+
+/* Room for both pages side by side. */
+@media (min-width: 900px) and (min-height: 561px) {
+  #about { scroll-margin-top: -84vh; }
+  .book-track { height: 195vh; height: 195svh; }
+  .book { --page: min(40vw, 500px); --tall: min(100svh - 60px - 72px, 660px); --thick: calc(42px - 34px * var(--open, 0)); }
+  .book-block { font-size: clamp(.875rem, 2.2svh, 1.1875rem); }
+  .book-points .book-text { font-size: clamp(1rem, 2.5svh, 1.375rem); }
+  .book-flyleaf { display: block; }
+  /* The points are read on the left, so they are on the back of their leaf. */
+  .book-points .book-front { transform: rotateY(180deg); }
+  .book-points .book-back { transform: none; }
+}

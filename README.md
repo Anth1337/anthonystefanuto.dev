@@ -18,6 +18,9 @@ My personal website with my projects, experience, and a bit about me. Built with
 │   ├── yard-acts.ts        # What the graves do when a question is pointed at
 │   ├── chat.css            # Chat styles
 │   ├── hero-walk.ts        # Gate and path at the top of the original view
+│   ├── book.ts             # The About section as a book that opens
+│   ├── book.css            # Book styles
+│   ├── minimal-page.ts     # The plain HTML and CSS page at /minimal/
 │   ├── wheel-glide.ts      # Smooth mouse wheel scrolling in the original view
 │   ├── blog.ts             # My mind section and post page
 │   ├── blog-field.ts       # Drawing in the My mind section

@@ -6,7 +6,10 @@
 #classic > :is(nav, main, footer) { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
 
 /* ── View switch ── */
-@media (max-width: 1024px) { nav .chat-pill { margin-left: auto; } }
+.nav-views { display: flex; gap: .5rem; }
+@media (min-width: 1025px) { .nav-minimal { display: none; } }
+@media (max-width: 1024px) { .nav-views { margin-left: auto; } .nav-views .chat-pill-minimal { display: none; } }
+@media (max-width: 640px) { .chat-bar .chat-pill-minimal { display: none; } }
 @media (max-width: 768px) { nav .chat-pill { height: 44px; } }
 
 /* ── Layout ── */

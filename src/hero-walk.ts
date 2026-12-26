@@ -4,7 +4,7 @@ import { el } from './ui';
 
 const BUILD_MS = 2600;
 /** The quickest the whole walk can go, so a flick of the wheel is still a walk. */
-export const WALK_MS = 1000;
+const WALK_MS = 1000;
 /** Depths are measured from where the visitor first stands. At LENS away, one unit is one pixel. */
 const LENS = 1000;
 const EYE_HEIGHT = 190;
@@ -32,7 +32,7 @@ interface Grave extends Omit<Stone, 'x' | 'y' | 'scale'> {
 }
 
 /** How far the page scrolls while the gate is held in place. Nothing on phones, where it scrolls away as you walk. See .hero-stage. */
-export const heldScroll = (track: HTMLElement) => () => track.offsetHeight - track.firstElementChild!.clientHeight - 1;
+const heldScroll = (track: HTMLElement) => () => track.offsetHeight - track.firstElementChild!.clientHeight - 1;
 
 /** `section` is what is drawn on, and `track` the taller part of the page that it is held in. */
 export function createHeroGate(section: HTMLElement, content: HTMLElement, track: HTMLElement): void {

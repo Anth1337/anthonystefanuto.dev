@@ -60,6 +60,7 @@ export function createChat(): ChatView {
     el('span', { className: 'chat-name' }, 'Anthony Stefanuto'),
     newChat,
     el('a', { href: '#classic', className: 'chat-pill' }, 'Original view'),
+    el('a', { href: '/minimal/', className: 'chat-pill chat-pill-minimal' }, 'Ultra minimal view'),
   );
 
   const heading = el('h1', { className: 'chat-heading', tabindex: '-1' }, nextTitle());
@@ -79,7 +80,8 @@ export function createChat(): ChatView {
   const composer = el('form', { className: 'chat-composer' }, menu, input, send) as HTMLFormElement;
   const note = el('p', { className: 'chat-note' },
     el('span', { id: 'chat-note' }, "Answers come straight from Anthony's portfolio."),
-    " Don't like the chat? ", el('a', { href: '#classic' }, 'Try the original view'), '.');
+    " Don't like the chat? ", el('a', { href: '#classic' }, 'Try the original view'),
+    ' or the ', el('a', { href: '/minimal/' }, 'ultra minimal view'), '.');
 
   // Two sets of starter questions side by side. One shows; the other is inert until it is slid to.
   const sets = [engine.starters, engine.moreStarters].map((prompts, index, all) => {

@@ -1,8 +1,9 @@
 import './style.css';
 import { createBlog, type Blog } from './blog';
 import { createChat } from './chat';
-import { about, blogPosts, education, experiences, postHash, projects, skillGroups, type BlogPost } from './content';
-import { createHeroGate, heldScroll } from './hero-walk';
+import { blogPosts, education, experiences, postHash, projects, skillGroups, type BlogPost } from './content';
+import { createBook } from './book';
+import { createHeroGate } from './hero-walk';
 import { glideWheel } from './wheel-glide';
 import { skillLogos } from './skill-logos';
 import { el, experienceEntry, mobileDisclosure, mobileLayout, projectCard, socialLinks } from './ui';
@@ -91,8 +92,12 @@ function buildNav(): HTMLElement {
     ['#education', 'education'], ['#skills', 'skills'], ['#blog', 'my mind'],
   ];
   for (const [href, text] of navItems) links.appendChild(el('a', { href }, text));
+  // In the bar when there is room, and otherwise in the menu.
+  links.appendChild(el('a', { href: '/minimal/', className: 'nav-minimal' }, 'ultra minimal view'));
   container.appendChild(links);
-  container.appendChild(el('a', { href: location.pathname + location.search, className: 'chat-pill', id: 'to-chat' }, 'Chat view'));
+  container.appendChild(el('div', { className: 'nav-views' },
+    el('a', { href: location.pathname + location.search, className: 'chat-pill', id: 'to-chat' }, 'Chat view'),
+    el('a', { href: '/minimal/', className: 'chat-pill chat-pill-minimal' }, 'Ultra minimal view')));
   const hamburger = el('button', { className: 'hamburger', 'aria-label': 'Toggle menu' });
   hamburger.innerHTML = '<span></span><span></span><span></span>';
   container.appendChild(hamburger);
@@ -112,24 +117,9 @@ function buildHero(): HTMLElement {
 }
 
 function buildAbout(): HTMLElement {
-  const section = el('section', { id: 'about', className: 'section', 'aria-labelledby': 'about-heading' });
-  const container = el('div', { className: 'container' });
-  const content = el('div', { className: 'about-content' });
-  content.appendChild(el('h2', { id: 'about-heading', className: 'section-label' }, 'About'));
-  const text = el('div', { className: 'about-text' });
-  const points = el('ul', { className: 'about-points', role: 'list' });
-  for (const point of about.points) points.appendChild(el('li', {}, point));
-  text.appendChild(points);
-  for (const paragraph of about.paragraphs) text.appendChild(el('p', {}, paragraph));
-  const quote = el('div', { className: 'about-quote' });
-  quote.appendChild(el('p', { className: 'section-label about-quote-intro' }, about.quoteIntro));
-  quote.appendChild(el('blockquote', { className: 'about-quote-text' }, about.quote));
-  text.appendChild(quote);
-  content.appendChild(text);
-  container.appendChild(content);
-  container.appendChild(el('hr', { className: 'section-divider', style: 'margin-top: 64px;' }));
-  section.appendChild(container);
-  return section;
+  return el('section', { id: 'about', className: 'section', 'aria-labelledby': 'about-heading' },
+    createBook('about-heading'),
+    el('div', { className: 'container' }, el('hr', { className: 'section-divider' })));
 }
 
 // // ── Interests grid + modal ──
@@ -384,7 +374,7 @@ function mount(): void {
   classic.appendChild(blog.page);
   classic.appendChild(buildFooter());
   app.appendChild(classic);
-  glideWheel(classic, heldScroll(classic.querySelector<HTMLElement>('#hero')!));
+  glideWheel(classic, [...classic.querySelectorAll<HTMLElement>('#hero, .book-track')]);
   initInteractions();
   initViews(app, classic, blog);
 }
