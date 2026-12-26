@@ -12,7 +12,6 @@ export const skillLogos: Record<string, string> = {
   "pytest": '/logos/skills/pytest.svg',
   "JUnit": '/logos/skills/junit.svg',
   "Maven": '/logos/skills/maven.svg',
-  "Gradle": '/logos/skills/gradle.svg',
   "OpenCV": '/logos/skills/opencv.svg',
   "Python": '/logos/skills/python.svg',
   "Java": '/logos/skills/java.svg',

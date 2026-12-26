@@ -1,6 +1,6 @@
 # Project content sources
 
-Reviewed September 15, 2026. Descriptions in `src/main.ts` describe repository functionality, not individual authorship or production readiness. READMEs were checked against dependency files and representative implementation files. External project code was read, not executed.
+Reviewed September 15, 2026. Descriptions in `src/content.ts` describe repository functionality, not individual authorship or production readiness. READMEs were checked against dependency files and representative implementation files. External project code was read, not executed.
 
 The two supplied PDFs were read as research sources and their result tables visually checked. At the user's subsequent request, unchanged copies were added under `public/reports/` and linked from the project cards and dialogs. Existing About wording was preserved.
 
@@ -77,9 +77,18 @@ Later user-provided clarifications are reflected in the copy: Macrova and Cadenc
 - Read: README.md; GoalTracker/package.json; GoalTracker/hooks/healthFetchers.ios.ts; GoalTracker/hooks/healthFetchers.android.ts; services/GoalService.cpp; core/bridge/test tree.
 - Content decisions: React Native/Expo with C++17 core and SQLite. HealthKit and Health Connect adapters are implemented. No claim of production readiness or cloud synchronization.
 
-## Anth1337/TheHokage
+# Image and copy update, December 25, 2026
 
-- Repository: https://github.com/Anth1337/TheHokage
-- Reviewed tree: `47efbb2f0855c0dd3d1a6bff586c5057db8ff7b7`
-- Read: Recursive tree; build.gradle; PollCommand.java; StudyCommand.java; TruthDareCommand.java; PomodoroCommand.java; PointsCommand.java.
-- Content decisions: No README exists in the checked tree. Source confirms Java/JDA, polls, study-role opt-in, truth/dare buttons. Pomodoro and points handlers are stubs. Lavaplayer is a dependency but that alone does not demonstrate working music playback.
+## Project images
+
+- Campus Robotics: the lead image is a crop of the existing design mockup, without the design tool's selection handles.
+- E-commerce: charts computed from the project's CSV and from Table II of the report. The models used different splits, which the chart states.
+- Pet-Life: the game's real Swing screens, rendered offscreen from a copy of the source. Team of five, per the start menu; the work attributed to Anthony follows the `@author` tags.
+- Yarkovsky: real captures of the app running locally with NASA JPL data.
+- Cadence: the app's own screens in an Expo web export, with sample data.
+- CS:GO Market Tracker: a flow diagram of the existing copy.
+
+## Experience copy
+
+- KPMG, PDA, and Kilograph highlights come from the public resume.
+- IBM logo: https://commons.wikimedia.org/wiki/File:IBM_logo.svg, colours and shapes unchanged. It remains an IBM trademark.

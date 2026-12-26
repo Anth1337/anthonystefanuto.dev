@@ -11,7 +11,6 @@ artwork, and Gemini uses Lobe Icons' colour artwork (MIT).
 - pytest: https://raw.githubusercontent.com/devicons/devicon/master/icons/pytest/pytest-original.svg
 - junit: https://raw.githubusercontent.com/devicons/devicon/master/icons/junit/junit-original.svg
 - maven: https://raw.githubusercontent.com/devicons/devicon/master/icons/maven/maven-original.svg
-- gradle: https://raw.githubusercontent.com/devicons/devicon/master/icons/gradle/gradle-original.svg
 - auth0: https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/auth0.svg
 - stripe: https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/stripe.svg
 - wxt: https://raw.githubusercontent.com/wxt-dev/wxt/0d540a6df9c1bf55bb8209c4d881715719fa03b1/docs/public/logo.svg
