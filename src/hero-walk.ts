@@ -299,11 +299,14 @@ export function createHeroGate(section: HTMLElement, content: HTMLElement): void
       const next = still ? to : from + (to - from) * (1 - Math.exp(-elapsed / time));
       return Math.abs(to - next) < .003 ? to : next;
     };
+    // The walk follows the visitor's own scrolling, so it stays with reduced motion, without the glide.
+    // Windows asks for that whenever its animation effects are off. The glide evens out the steps of a mouse wheel.
+    const reached = clamp(-section.getBoundingClientRect().top / (height * .44));
+    walked = built ? approach(walked, reached, 70) : reached;
     built = still ? 1 : Math.min(1, built + elapsed / BUILD_MS);
-    walked = still ? 0 : clamp(-section.getBoundingClientRect().top / (height * .44));
     eye.strength = still ? 0 : approach(eye.strength, eye.target, 200);
     fill = approach(fill, active.size ? 1 : 0, 110);
-    let moving = built < 1 || eye.strength !== eye.target || fill !== (active.size ? 1 : 0);
+    let moving = built < 1 || walked !== reached || eye.strength !== eye.target || fill !== (active.size ? 1 : 0);
     if (still) return false;
     for (const grave of graves) {
       const scale = scaleAt(grave.z);
