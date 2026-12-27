@@ -1,6 +1,7 @@
 // Run with: node --test src/minimal-page.test.ts
 // Expectations are worked out from content.ts, so editing the content should not break them.
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { test } from 'node:test';
 import * as content from './content.ts';
 import { minimalPage } from './minimal-page.ts';
@@ -11,12 +12,19 @@ const has = (value: string) => assert.ok(page.includes(escaped(value)), `missing
 
 test('has no scripts and loads nothing from outside', () => {
   assert.doesNotMatch(page, /<script/i);
-  assert.doesNotMatch(page, /<(img|iframe|video|audio|source|object|embed)\b/i);
-  assert.doesNotMatch(page, /\ssrc\s*=/i);
+  assert.doesNotMatch(page, /<(iframe|video|audio|source|object|embed)\b/i);
+  // The only pictures are the site's own logos.
+  for (const [, src] of page.matchAll(/\ssrc\s*=\s*"([^"]*)"/gi)) assert.match(src, /^\/logos\/[\w.-]+$/);
   assert.doesNotMatch(page, /@import|url\(/i);
   const linkTags = page.match(/<link\b[^>]*>/g) ?? [];
   assert.deepEqual(linkTags.map(tag => tag.match(/rel="([^"]+)"/)?.[1]), ['canonical', 'icon']);
   assert.ok(linkTags[1].includes('href="/favicon.svg"'));
+});
+
+test('shows a logo for each role and the school', () => {
+  const shown = [...page.matchAll(/<img src="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(shown, [...content.experiences.map(job => job.logo), content.education.logo]);
+  shown.forEach(src => assert.ok(existsSync(`public${src}`), `missing file: ${src}`));
 });
 
 test('lists every project, company and post', () => {

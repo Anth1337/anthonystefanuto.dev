@@ -10,6 +10,13 @@ const esc = (value: string) => value.replace(/[&<>"']/g, char => escapes[char]);
 const link = (href: string, text: string) => `<a href="${esc(href)}">${esc(text)}</a>`;
 const paragraphs = (items: string[]) => items.map(item => `<p>${esc(item)}</p>`).join('\n');
 const list = (items: string[] = []) => items.length ? `<ul>\n${items.map(item => `<li>${esc(item)}</li>`).join('\n')}\n</ul>` : '';
+// The name is right beside it, so the logo itself needs no words.
+const withLogo = (src: string, lines: string) => `<div class="org">
+<img src="${esc(src)}" alt="" width="48" height="48">
+<div>
+${lines}
+</div>
+</div>`;
 const section = (title: string, body: string) => `<section>\n<h2>${title}</h2>\n${body}\n</section>`;
 
 const styles = `
@@ -20,6 +27,10 @@ h1 { margin: 0 0 .25rem; font-size: 1.75rem; }
 h2 { margin: 0 0 1rem; font-size: 1.25rem; }
 h3 { margin: 2rem 0 .25rem; font-size: 1rem; }
 h2 + h3, h2 + article > h3 { margin-top: 0; }
+.org { display: flex; align-items: center; gap: .875rem; margin-top: 2rem; }
+h2 + .org, h2 + article > .org { margin-top: 0; }
+.org img { flex-shrink: 0; box-sizing: border-box; object-fit: cover; border: 1px solid var(--rule); }
+.org :is(h3, p) { margin: 0; }
 h4 { margin: 1.5rem 0 0; font-size: 1rem; }
 section { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--rule); }
 p, ul, dl { margin: .5rem 0; }
@@ -36,6 +47,7 @@ summary { width: fit-content; cursor: pointer; text-decoration: underline; text-
   :root { color-scheme: light; }
   body { max-width: none; padding: 0; font-size: 10.5pt; }
   h2, h3, h4, summary { break-after: avoid; }
+  .org { break-inside: avoid; break-after: avoid; }
   details::details-content { display: block; content-visibility: visible; }
   summary { display: none; }
   header a[href^="/"] { display: none; }
@@ -59,8 +71,8 @@ export function minimalPage({ about, education, email, socials, projects, experi
   ].join('\n');
 
   const experienceBody = experiences.map(job => `<article>
-<h3>${esc(job.role)}, ${esc(job.company)}</h3>
-<p class="meta">${esc(job.date)}</p>
+${withLogo(job.logo, `<h3>${esc(job.role)}, ${esc(job.company)}</h3>
+<p class="meta">${esc(job.date)}</p>`)}
 <p>${esc(job.description)}</p>
 ${list(job.highlights)}
 </article>`).join('\n');
@@ -77,9 +89,9 @@ ${list(project.highlights)}
 </details>
 </article>`).join('\n');
 
-  const educationBody = `<h3>${esc(education.school)}</h3>
+  const educationBody = `${withLogo(education.logo, `<h3>${esc(education.school)}</h3>
 <p>${esc(education.degree)}</p>
-<p class="meta">${esc(education.graduation)}</p>
+<p class="meta">${esc(education.graduation)}</p>`)}
 <p>Courses: ${esc(education.courses.join(', '))}</p>`;
 
   const skillsBody = `<dl>
