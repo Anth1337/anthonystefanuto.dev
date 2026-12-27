@@ -53,8 +53,8 @@ export function createChat(): ChatView {
 
   // ── Structure ──
   const root = el('div', { className: 'chat-view is-empty', id: 'chat' });
-  const newChat = el('button', { type: 'button', className: 'chat-pill chat-pill-icon', 'aria-label': 'New chat', title: 'New chat',
-    innerHTML: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-5"/><path d="M18.4 3.6a1.7 1.7 0 0 1 2.4 2.4L13 13.8l-3.2.8.8-3.2z"/></svg>',
+  const newChat = el('button', { type: 'button', className: 'chat-new',
+    innerHTML: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-5"/><path d="M18.4 3.6a1.7 1.7 0 0 1 2.4 2.4L13 13.8l-3.2.8.8-3.2z"/></svg><span>New chat</span>',
   });
   const views = el('details', { className: 'chat-views' },
     el('summary', { className: 'chat-pill' }, 'Views'),

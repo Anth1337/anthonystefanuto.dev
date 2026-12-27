@@ -841,7 +841,7 @@ footer p {
   .project-dialog > .project-preview:not(:has(img, video)) { display: none; }
   .project-dialog .tech-tags { display: flex; }
   .project-detail-description, .project-highlights { line-height: 1.6; }
-  .project-toggle.chat-pill { height: 44px; margin-top: 20px; }
+  .project-toggle.chat-pill { margin-top: 28px; }
 
   .experience-timeline { padding-left: 18px; }
   .timeline-entry { grid-template-columns: 48px minmax(0, 1fr); column-gap: 12px; padding-bottom: 24px; }

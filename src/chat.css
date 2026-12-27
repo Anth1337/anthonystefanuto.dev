@@ -6,11 +6,11 @@
 #classic > :is(nav, main, footer) { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
 
 /* ── View switch ── */
-.nav-views { display: flex; gap: .5rem; }
+.nav-views { display: flex; gap: 1.1rem; }
+.chat-bar > a.chat-pill + a.chat-pill { margin-left: .6rem; }
 @media (min-width: 1025px) { .nav-minimal { display: none; } }
 @media (max-width: 1024px) { .nav-views { margin-left: auto; } .nav-views .chat-pill-minimal { display: none; } }
 @media (max-width: 640px) { .chat-bar > .chat-pill-minimal { display: none; } }
-@media (max-width: 768px) { nav .chat-pill { height: 44px; } }
 
 /* ── Layout ── */
 .chat-view {
@@ -26,26 +26,33 @@
 }
 .chat-name { margin-right: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 1rem; font-weight: 500; color: var(--text-heading); white-space: nowrap; }
 .chat-pill {
-  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; height: 36px; padding: 0 1rem;
-  border: 0; border-radius: 999px; background: #262626; color: var(--text-heading);
-  font: inherit; font-size: .875rem; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; transition: background .15s;
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; height: 34px; padding: 0 .95rem;
+  position: relative; border: 0; background: none; color: var(--text-heading); --line: #8a8a8a; --past: 5px;
+  font: inherit; font-size: .875rem; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer;
 }
+/* Drawn like the graves: four lines, each running a little past the corner. The upright pair also makes the button 44px tall to a finger. */
+.chat-pill::before, .chat-pill::after { content: ''; position: absolute; border: 0 solid var(--line); transition: inset .25s var(--ease), border-color .15s; }
+.chat-pill::before { inset: 0 calc(-1 * var(--past)); border-width: 1px 0; }
+.chat-pill::after { inset: calc(-1 * var(--past)) 0; border-width: 0 1px; }
 /* On a phone there is no room for both views once the note under the box has gone, so they share a button. */
 .chat-views { display: none; position: relative; flex-shrink: 0; }
 .chat-views summary { list-style: none; }
 .chat-views summary::-webkit-details-marker { display: none; }
-.chat-views div { position: absolute; z-index: 6; top: calc(100% + 8px); right: 0; padding: 6px; border: 1px solid var(--border); border-radius: 20px; background: #1c1c1c; box-shadow: 0 12px 32px #000a; }
-.chat-views div a { display: flex; align-items: center; min-height: 44px; padding: 0 1rem; border-radius: 14px; color: var(--text); font-size: .9375rem; white-space: nowrap; }
+.chat-views div { position: absolute; z-index: 6; top: calc(100% + 12px); right: 0; padding: 6px; border: 1px solid #8a8a8a; background: var(--bg); box-shadow: 0 12px 32px #000a; }
+.chat-views div a { display: flex; align-items: center; min-height: 44px; padding: 0 1rem; color: var(--text); font-size: .9375rem; white-space: nowrap; }
 .chat-views div a:is(:hover, :focus-visible) { background: #2e2e2e; color: var(--text-heading); }
 .chat-views div a:focus-visible { outline: 2px solid var(--text-heading); outline-offset: -2px; }
 @media (max-width: 640px) {
   .chat-view:not(.is-empty) .chat-views { display: block; }
   .chat-view:not(.is-empty) .chat-bar > a.chat-pill { display: none; }
+  /* The opening page's longer view button leaves room for the icon alone. */
+  .is-empty .chat-new { justify-content: center; min-width: 44px; margin-right: 0; }
+  .is-empty .chat-new span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
-.chat-pill-icon { width: 36px; padding: 0; background: none; color: #c4c4c4; }
-.chat-pill:focus-visible { outline: 2px solid var(--text-heading); outline-offset: 2px; }
-@media (hover: hover) { .chat-pill:hover { background: #333; } .chat-pill-icon:hover { background: #262626; color: var(--text-heading); } }
-@media (pointer: coarse) { .chat-pill { height: 44px; } .chat-pill-icon { width: 44px; } }
+.chat-new { display: inline-flex; align-items: center; gap: .5rem; flex-shrink: 0; min-height: 44px; margin-right: .9rem; padding: 0; border: 0; background: none; color: #c4c4c4; font: inherit; font-size: .875rem; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; transition: color .15s; }
+.chat-pill:focus-visible { outline: 2px solid var(--text-heading); outline-offset: 7px; }
+.chat-new:focus-visible { outline: 2px solid var(--text-heading); outline-offset: 2px; }
+@media (hover: hover) { .chat-pill:hover { --line: #fff; --past: 9px; } .chat-new:hover { color: var(--text-heading); } }
 .chat-main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 /* A tall window has room to spare above the heading; the yard can use some of it. */
 .is-empty .chat-main { overflow-y: auto; padding-bottom: clamp(60px, 100dvh - 700px, 100px); }
@@ -200,8 +207,14 @@
   .chat-view .project-grid { grid-template-columns: minmax(0, 1fr); }
   nav .chat-pill { padding-inline: .85rem; }
 }
+@media (max-width: 389px) {
+  .chat-new { gap: .35rem; margin-right: .4rem; }
+}
 @media (max-width: 360px) {
   .chat-bar { gap: .25rem; }
+  .is-empty .chat-new { display: none; }
+  .chat-new { justify-content: center; min-width: 44px; margin-right: 0; }
+  .chat-new span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .chat-name, nav .logo { font-size: .875rem; }
 }
 /* A short phone: tighten up so the slider's control and the drawing both still fit. */
